@@ -13,4 +13,5 @@ XNset中有两类角色, xnest和xant, 每一个nest相当于一个聊天室, �
 
     2. xant的实体是websocket链接和xnest进程的Agent, 通过这个Agent来联络websocket和xnest的通讯,这样的好处是把websocket链接从逻辑上隔离开了, websocket只和用户有关系, websocket出现异常不用通知xnest, xant自己和websocket建立健康检查, websocket死掉后,xant自己并不马上销毁, 会等待一段时间, 能够方便的做断线重练的功能. 坏处就是多了一个agent层, 而且多了一个进程,进程数量翻倍 
 %%-------------------
-
+liujia：
+    可以不用中间的agent进程，在websocket进程join xnest进程时，xnest monitor websocket进程，这样xnest就可以知道websocket的退出消息。也可以惰性轮巡，剔除死亡绑定进程。可以斟酌一下哪一种方式更是了。
