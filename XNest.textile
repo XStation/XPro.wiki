@@ -6,7 +6,19 @@ XNset中有两类角色, xnest和xant, 每一个nest相当于一个聊天室, �
 ***
 XNset目前的文件模块为:
 **xnest_manager.erl** //xnest管理者, 负责创建和删除xnest
+xnestmanager的sever状态State为一个record, 包含一个ets表, 用来存放有哪些xnest已经在运行了.ets表中的一条记录为一个xnest
+格式为tuple,如{XnestName, XnestPid}
+xnest_manager需要实现几个接口:
+ 1. 创建一个xnest
+ 2. 执行某个用户加入某个xnest
+ 3. 删除一个xnest
 **xnest.erl** //管理者创建的nest, 其为一个gen_server进程
+xnest的stateRecord里同样包含一个ets表, 存放每个用户的websocket的pid
+    还需要一个计数器, 记录ws的pid的总数, 可以用来限制xnest能容纳的终端数
+xnest需要实现几个接口:
+ 1. 发送一条消息
+ 2. 获取xnest中的ws pid的个数
+ 3. 
 %%--------------------
 ***
 **xant.erl** 这个模块有两种做法.
