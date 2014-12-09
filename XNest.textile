@@ -15,6 +15,7 @@ xnest_manager需要实现几个接口:
 **xnest.erl** //管理者创建的nest, 其为一个gen_server进程
 xnest的stateRecord里同样包含一个ets表, 存放每个用户的websocket的pid
     还需要一个计数器, 记录ws的pid的总数, 可以用来限制xnest能容纳的终端数
+    后期可能会按不同类型启动不同xest进程. 比如实时流
 xnest需要实现几个接口:
  1. 发送一条消息
  2. 获取xnest中的ws pid的个数
